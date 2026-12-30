@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+html[data-theme='paper'] {
+  --bg-canvas: #FAF9F6;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F3F2EE;
+  --border-hairline: #E4E4E7;
+  --border-strong: #D4D4D8;
+  --text-ink: #18181B;
+  --text-muted: #71717A;
+  --accent: #1E3A8A;
+  --accent-hover: #172E6E;
+  --accent-soft: #EFF4FF;
+  --accent-text: #1E3A8A;
+  --sem-ok: #15803D;
+  --sem-ok-bg: #F0FDF4;
+  --sem-err: #B91C1C;
+  --sem-err-bg: #FEF2F2;
+  --sem-warn: #A16207;
+  --sem-warn-bg: #FEFCE8;
+  --hl-mark: #FEF08A;
+}
+
+html[data-theme='sepia'] {
+  --bg-canvas: #F4EFE6;
+  --bg-surface: #FAF6EE;
+  --bg-subtle: #ECE4D5;
+  --border-hairline: #E0D6C3;
+  --border-strong: #CBC0AA;
+  --text-ink: #27221B;
+  --text-muted: #6B6153;
+  --accent: #1E3A8A;
+  --accent-hover: #172E6E;
+  --accent-soft: #E8EEF9;
+  --accent-text: #1E3A8A;
+  --sem-ok: #166534;
+  --sem-ok-bg: #ECFDF5;
+  --sem-err: #991B1B;
+  --sem-err-bg: #FEF2F2;
+  --sem-warn: #92400E;
+  --sem-warn-bg: #FFFBEB;
+  --hl-mark: #FDE68A;
+}
+
+html.dark,
+html[data-theme='dark'] {
+  --bg-canvas: #0E1012;
+  --bg-surface: #15181B;
+  --bg-subtle: #1D2126;
+  --border-hairline: #27272A;
+  --border-strong: #3F3F46;
+  --text-ink: #F4F4F5;
+  --text-muted: #A1A1AA;
+  --accent: #2547A8;
+  --accent-hover: #1E3A8A;
+  --accent-soft: rgba(59, 130, 246, 0.14);
+  --accent-text: #93C5FD;
+  --sem-ok: #4ADE80;
+  --sem-ok-bg: rgba(21, 128, 61, 0.16);
+  --sem-err: #F87171;
+  --sem-err-bg: rgba(185, 28, 28, 0.18);
+  --sem-warn: #FACC15;
+  --sem-warn-bg: rgba(161, 98, 7, 0.18);
+  --hl-mark: rgba(250, 204, 21, 0.28);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-ink);
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+}
+
+.editorial-prose {
+  font-family: 'Newsreader', Georgia, serif;
+  line-height: 1.72;
+  max-width: 70ch;
+}
+
+.editorial-highlight {
+  background-color: var(--hl-mark);
+  color: inherit;
+  padding: 0 2px;
+  border-radius: 2px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 3px;
+}
