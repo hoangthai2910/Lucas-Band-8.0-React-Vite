@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useState, useEffect, useMemo } from 'react';
+import { flushSync } from 'react-dom';
 import type { NavSection, VocabItem } from './types';
 import { StudyProvider, useStudyStore } from './store/useStudyStore';
 import { AppShell } from './components/layout/AppShell';
@@ -33,11 +34,11 @@ const CORE_VOCAB = coreVocabRaw as VocabItem[];
 const ViewSkeleton: React.FC = () => (
   <div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Loading workspace view">
     <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div className="h-24 rounded-xl bg-[var(--bg-subtle)]" />
-      <div className="h-24 rounded-xl bg-[var(--bg-subtle)]" />
-      <div className="h-24 rounded-xl bg-[var(--bg-subtle)]" />
+      <div className="h-24 rounded-2xl bg-[var(--bg-subtle)]" />
+      <div className="h-24 rounded-2xl bg-[var(--bg-subtle)]" />
+      <div className="h-24 rounded-2xl bg-[var(--bg-subtle)]" />
     </div>
-    <div className="h-64 rounded-xl bg-[var(--bg-subtle)]" />
+    <div className="h-64 rounded-2xl bg-[var(--bg-subtle)]" />
   </div>
 );
 
@@ -74,10 +75,31 @@ const Workspace: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
-  // Scroll smoothly to top on section switch
+  // Same-Document View Transitions with graceful fallback & accessible focus routing
   const handleSelectSection = (next: NavSection) => {
-    setSection(next);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (next === section) return;
+    const focusMain = () => {
+      const mainEl = document.getElementById('workspace-main');
+      mainEl?.focus({ preventScroll: true });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const docWithVT = document as Document & {
+      startViewTransition?: (cb: () => void) => { finished: Promise<void> };
+    };
+
+    if (!docWithVT.startViewTransition) {
+      setSection(next);
+      focusMain();
+      return;
+    }
+
+    const transition = docWithVT.startViewTransition(() => {
+      flushSync(() => {
+        setSection(next);
+      });
+    });
+    transition.finished.finally(focusMain);
   };
 
   return (

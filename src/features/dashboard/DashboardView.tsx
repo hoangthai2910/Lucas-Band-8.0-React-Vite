@@ -81,6 +81,87 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
 
   return (
     <div className="space-y-6">
+      {/* AIO English Style "Today's Journey" Calm Paper-Craft Hub */}
+      <Surface className="aio-cq-card p-5 sm:p-6 bg-gradient-to-br from-[var(--bg-surface)] via-[var(--bg-surface)] to-[var(--bg-subtle)]/55">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="space-y-1">
+            <div className="inline-flex items-center gap-2">
+              <Badge tone="accent">Today&apos;s Journey · AIO Mode</Badge>
+              <span className="font-mono text-[11px] text-[var(--text-muted)] tabular-nums">
+                🔥 {state.streakDays}d · {state.xp} XP
+              </span>
+            </div>
+            <h2 className="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-[var(--text-ink)]">
+              Hành trình IELTS Band {state.targetBand.toFixed(1)} hôm nay
+            </h2>
+            <p className="text-xs sm:text-[13px] text-[var(--text-muted)] max-w-xl">
+              Học chậm, sâu và đều mỗi ngày trên nền giấy êm mắt — hoàn thành 3 chặng ngắn bên dưới để giữ nhịp nhớ dài hạn.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button variant="primary" onClick={() => onNavigate('vocabulary')}>
+              Bắt đầu ôn ngay <ArrowRight className="w-3.5 h-3.5" />
+            </Button>
+          </div>
+        </div>
+
+        <div className="mt-4 aio-journey-steps">
+          <button
+            type="button"
+            onClick={() => onNavigate('vocabulary')}
+            className="group flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--accent)] text-left transition-all active:scale-[0.99]"
+          >
+            <div className="min-w-0">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-text)]">
+                Bước 1 · SM-2 SRS
+              </div>
+              <div className="text-[13.5px] font-semibold text-[var(--text-ink)] mt-0.5 truncate">
+                {dueCount > 0 ? `Ôn ${dueCount} từ đến hạn` : 'Học 15 từ học thuật mới'}
+              </div>
+            </div>
+            <span className="aio-keycap px-2 py-1 rounded-lg font-mono text-[11px] font-semibold text-[var(--text-ink)] shrink-0">
+              {goalPct}%
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('reading')}
+            className="group flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--accent)] text-left transition-all active:scale-[0.99]"
+          >
+            <div className="min-w-0">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--terra)]">
+                Bước 2 · Deep Input
+              </div>
+              <div className="text-[13.5px] font-semibold text-[var(--text-ink)] mt-0.5 truncate">
+                Đọc 1 bài Reading &amp; Highlight
+              </div>
+            </div>
+            <span className="aio-keycap px-2 py-1 rounded-lg font-mono text-[11px] font-semibold text-[var(--text-ink)] shrink-0">
+              {state.completedReading.length}/36
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('writing')}
+            className="group flex items-center justify-between gap-3 p-3.5 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--accent)] text-left transition-all active:scale-[0.99]"
+          >
+            <div className="min-w-0">
+              <div className="text-[11px] font-mono uppercase tracking-wider text-[var(--accent-text)]">
+                Bước 3 · Output
+              </div>
+              <div className="text-[13.5px] font-semibold text-[var(--text-ink)] mt-0.5 truncate">
+                Viết đoạn ngắn &amp; chấm 4 tiêu chí
+              </div>
+            </div>
+            <span className="aio-keycap px-2 py-1 rounded-lg font-mono text-[11px] font-semibold text-[var(--text-ink)] shrink-0">
+              {state.completedWriting.length}/35
+            </span>
+          </button>
+        </div>
+      </Surface>
+
       {/* Top Operational Brief Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <Surface className="p-4 flex flex-col justify-between">

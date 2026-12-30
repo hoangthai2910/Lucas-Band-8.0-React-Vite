@@ -2,85 +2,97 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   Lucas Band 8.0 — AIO English Paper-Craft Design System
+   Warm Book-Paper Canvas · Deep Forest-Teal & Terracotta Accents ·
+   View Transitions API · Container Queries · @starting-style · Scroll-Driven
+   ========================================================================== */
+
 :root,
 html[data-theme='paper'] {
   color-scheme: light;
-  --bg-canvas: #F8F7F3;
-  --bg-surface: #FFFFFF;
-  --bg-surface-glass: rgba(255, 255, 255, 0.84);
-  --bg-subtle: #F1EFE9;
-  --border-hairline: #E5E3DC;
-  --border-strong: #CFCBC0;
-  --text-ink: #16181D;
-  --text-muted: #646873;
-  --accent: #1E3A8A;
-  --accent-2: #2563EB;
-  --accent-hover: #172E6E;
-  --accent-soft: #EEF3FF;
-  --accent-text: #1E3A8A;
+  --bg-canvas: #F1ECE1;
+  --bg-surface: #FCF9F2;
+  --bg-surface-glass: rgba(248, 243, 233, 0.88);
+  --bg-subtle: #E7E0D0;
+  --border-hairline: #DDD4C0;
+  --border-strong: #C6B99E;
+  --text-ink: #1F2421;
+  --text-muted: #5F5B50;
+  --accent: #0E5A54;
+  --accent-2: #16786F;
+  --accent-hover: #0A4641;
+  --accent-soft: #E1F0EC;
+  --accent-text: #0C504A;
+  --terra: #C76B2A;
+  --terra-soft: #F9EAE0;
   --gold: #C88A1E;
   --sem-ok: #15803D;
-  --sem-ok-bg: #ECFDF3;
+  --sem-ok-bg: #E8F7EE;
   --sem-err: #B91C1C;
-  --sem-err-bg: #FEF2F2;
+  --sem-err-bg: #FDECEC;
   --sem-warn: #A16207;
-  --sem-warn-bg: #FEFCE8;
-  --hl-mark: #FEF08A;
-  --aura-1: rgba(30, 58, 138, 0.055);
-  --aura-2: rgba(200, 138, 30, 0.055);
-  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
-  --shadow-card-hover: 0 2px 4px rgba(15, 23, 42, 0.05), 0 12px 28px -10px rgba(15, 23, 42, 0.11);
-  --shadow-elevated: 0 20px 50px -16px rgba(15, 23, 42, 0.22), 0 4px 14px -4px rgba(15, 23, 42, 0.08);
-  --inner-rim: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --sem-warn-bg: #FEF6E0;
+  --hl-mark: #FDE68A;
+  --aura-1: rgba(14, 90, 84, 0.065);
+  --aura-2: rgba(199, 107, 42, 0.075);
+  --shadow-card: 0 1px 2px rgba(42, 34, 22, 0.05), 0 6px 16px -8px rgba(42, 34, 22, 0.08);
+  --shadow-card-hover: 0 2px 6px rgba(42, 34, 22, 0.06), 0 14px 28px -12px rgba(42, 34, 22, 0.14);
+  --shadow-elevated: 0 22px 52px -16px rgba(42, 34, 22, 0.24), 0 4px 14px -4px rgba(42, 34, 22, 0.08);
+  --inner-rim: inset 0 1px 0 rgba(255, 253, 248, 0.92);
 }
 
 html[data-theme='sepia'] {
   color-scheme: light;
-  --bg-canvas: #F2ECE0;
-  --bg-surface: #FBF8F1;
-  --bg-surface-glass: rgba(251, 248, 241, 0.86);
-  --bg-subtle: #E8DFCE;
-  --border-hairline: #DDD2BC;
-  --border-strong: #C5B69A;
-  --text-ink: #241F18;
-  --text-muted: #695E4F;
-  --accent: #1E3A8A;
-  --accent-2: #2563EB;
-  --accent-hover: #172E6E;
-  --accent-soft: #E6EDF9;
-  --accent-text: #1E3A8A;
+  --bg-canvas: #E9DFCC;
+  --bg-surface: #F6EFE0;
+  --bg-surface-glass: rgba(242, 234, 217, 0.9);
+  --bg-subtle: #DED2BA;
+  --border-hairline: #CFC0A4;
+  --border-strong: #B6A382;
+  --text-ink: #272018;
+  --text-muted: #675B4B;
+  --accent: #9A4A18;
+  --accent-2: #B85D22;
+  --accent-hover: #7D3B12;
+  --accent-soft: #F3E2D4;
+  --accent-text: #8B4014;
+  --terra: #0E5A54;
+  --terra-soft: #DFECE9;
   --gold: #B97714;
   --sem-ok: #166534;
-  --sem-ok-bg: #ECFDF5;
+  --sem-ok-bg: #E6F4EA;
   --sem-err: #991B1B;
-  --sem-err-bg: #FEF2F2;
+  --sem-err-bg: #FCEAEA;
   --sem-warn: #92400E;
-  --sem-warn-bg: #FFFBEB;
-  --hl-mark: #FDE68A;
-  --aura-1: rgba(185, 119, 20, 0.075);
-  --aura-2: rgba(30, 58, 138, 0.05);
-  --shadow-card: 0 1px 2px rgba(38, 30, 20, 0.05), 0 4px 12px -4px rgba(38, 30, 20, 0.06);
-  --shadow-card-hover: 0 4px 16px -6px rgba(38, 30, 20, 0.12), 0 12px 28px -12px rgba(38, 30, 20, 0.1);
-  --shadow-elevated: 0 22px 52px -16px rgba(38, 30, 20, 0.25);
-  --inner-rim: inset 0 1px 0 rgba(255, 253, 246, 0.85);
+  --sem-warn-bg: #FCF1D6;
+  --hl-mark: #FCD34D;
+  --aura-1: rgba(154, 74, 24, 0.08);
+  --aura-2: rgba(14, 90, 84, 0.06);
+  --shadow-card: 0 1px 2px rgba(46, 35, 20, 0.06), 0 6px 16px -8px rgba(46, 35, 20, 0.1);
+  --shadow-card-hover: 0 4px 16px -6px rgba(46, 35, 20, 0.15);
+  --shadow-elevated: 0 24px 54px -16px rgba(46, 35, 20, 0.28);
+  --inner-rim: inset 0 1px 0 rgba(255, 250, 238, 0.85);
 }
 
 html.dark,
 html[data-theme='dark'] {
   color-scheme: dark;
-  --bg-canvas: #0B0E14;
-  --bg-surface: #121721;
-  --bg-surface-glass: rgba(18, 23, 33, 0.84);
-  --bg-subtle: #1A2130;
-  --border-hairline: #232C3F;
-  --border-strong: #34415B;
-  --text-ink: #F2F5FA;
-  --text-muted: #94A3B8;
-  --accent: #3B82F6;
-  --accent-2: #60A5FA;
-  --accent-hover: #2563EB;
-  --accent-soft: rgba(59, 130, 246, 0.16);
-  --accent-text: #93C5FD;
+  --bg-canvas: #0E1413;
+  --bg-surface: #151E1C;
+  --bg-surface-glass: rgba(19, 27, 25, 0.86);
+  --bg-subtle: #1D2926;
+  --border-hairline: #273734;
+  --border-strong: #374E49;
+  --text-ink: #F2F5F3;
+  --text-muted: #98AAA4;
+  --accent: #2DD4BF;
+  --accent-2: #14B8A6;
+  --accent-hover: #0D9488;
+  --accent-soft: rgba(45, 212, 191, 0.14);
+  --accent-text: #5EEAD4;
+  --terra: #F59E56;
+  --terra-soft: rgba(245, 158, 86, 0.15);
   --gold: #F5C351;
   --sem-ok: #4ADE80;
   --sem-ok-bg: rgba(21, 128, 61, 0.18);
@@ -89,12 +101,12 @@ html[data-theme='dark'] {
   --sem-warn: #FACC15;
   --sem-warn-bg: rgba(161, 98, 7, 0.2);
   --hl-mark: rgba(250, 204, 21, 0.28);
-  --aura-1: rgba(59, 130, 246, 0.1);
-  --aura-2: rgba(245, 195, 81, 0.065);
-  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 6px 20px -8px rgba(0, 0, 0, 0.55);
-  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.45), 0 14px 32px -10px rgba(0, 0, 0, 0.7);
+  --aura-1: rgba(45, 212, 191, 0.09);
+  --aura-2: rgba(245, 158, 86, 0.065);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 8px 22px -10px rgba(0, 0, 0, 0.58);
+  --shadow-card-hover: 0 2px 6px rgba(0, 0, 0, 0.45), 0 14px 32px -10px rgba(0, 0, 0, 0.72);
   --shadow-elevated: 0 24px 60px -14px rgba(0, 0, 0, 0.78);
-  --inner-rim: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --inner-rim: inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 @layer base {
@@ -112,8 +124,9 @@ html[data-theme='dark'] {
   body {
     background-color: var(--bg-canvas);
     background-image:
-      radial-gradient(ellipse 65% 45% at 12% 0%, var(--aura-1), transparent 62%),
-      radial-gradient(ellipse 55% 40% at 88% 4%, var(--aura-2), transparent 60%);
+      radial-gradient(ellipse 68% 48% at 12% 0%, var(--aura-1), transparent 60%),
+      radial-gradient(ellipse 56% 42% at 88% 6%, var(--aura-2), transparent 60%),
+      linear-gradient(180deg, rgba(255, 253, 248, 0.28) 0%, transparent 32%);
     background-attachment: fixed;
     color: var(--text-ink);
     margin: 0;
@@ -146,7 +159,7 @@ html[data-theme='dark'] {
 
 .editorial-prose {
   font-family: 'Newsreader', Georgia, serif;
-  line-height: 1.75;
+  line-height: 1.78;
   max-width: 70ch;
 }
 
@@ -154,7 +167,7 @@ html[data-theme='dark'] {
   background-color: var(--hl-mark);
   color: inherit;
   padding: 0 3px;
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 .tabular-nums {
@@ -170,7 +183,7 @@ html[data-theme='dark'] {
   height: 2.5px;
   z-index: 60;
   pointer-events: none;
-  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 60%, var(--gold) 100%);
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-2) 55%, var(--terra) 100%);
   transform-origin: 0 50%;
   transform: scaleX(0);
 }
@@ -190,7 +203,7 @@ html[data-theme='dark'] {
   @keyframes lucasViewEnter {
     from {
       opacity: 0;
-      transform: translateY(7px);
+      transform: translateY(6px);
     }
     to {
       opacity: 1;
@@ -198,27 +211,77 @@ html[data-theme='dark'] {
     }
   }
 
-  @keyframes lucasPopIn {
-    from {
-      opacity: 0;
-      transform: translateY(-6px) scale(0.98);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-  }
-
   .animate-view-in {
-    animation: lucasViewEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .animate-pop-in {
-    animation: lucasPopIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: lucasViewEnter 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 
-/* Tactile Surface Elevation */
+/* Modern Web Guidance: Same-Document View Transitions */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* Modern Web Guidance: @starting-style Declarative Entry for Overlays */
+.aio-pop-panel {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transition:
+    opacity 0.18s ease-out,
+    translate 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+    scale 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@starting-style {
+  .aio-pop-panel {
+    opacity: 0;
+    translate: 0 -8px;
+    scale: 0.98;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aio-pop-panel {
+    translate: none;
+    scale: none;
+    transition-duration: 0.1s;
+  }
+  @starting-style {
+    .aio-pop-panel {
+      translate: none;
+      scale: none;
+    }
+  }
+}
+
+/* Modern Web Guidance: Container-Query Adaptive AIO Cards */
+.aio-cq-card {
+  container-type: inline-size;
+}
+
+.aio-journey-steps {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@container (min-width: 560px) {
+  .aio-journey-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* AIO Paper-Craft Tactile Surfaces */
 .surface-elevated {
   box-shadow: var(--shadow-card), var(--inner-rim);
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
@@ -233,14 +296,17 @@ html[data-theme='dark'] {
   }
 }
 
-/* Refined Glass Chrome */
+/* AIO Warm Paper Glass Chrome */
 .glass-chrome {
   background-color: var(--bg-surface-glass);
-  backdrop-filter: blur(16px) saturate(165%);
-  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
 }
 
-/* 3D Keycap Style */
+/* AIO Iconic Tactile Keycap Pill */
+.aio-keycap,
 .kbd-keycap {
-  box-shadow: 0 1.5px 0 var(--border-strong);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 2px 0 var(--border-strong);
 }

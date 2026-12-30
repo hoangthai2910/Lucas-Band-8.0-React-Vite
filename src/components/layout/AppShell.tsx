@@ -72,7 +72,12 @@ export const AppShell: React.FC<AppShellProps> = ({
   const cycleTheme = () => {
     const order: ThemeMode[] = ['paper', 'sepia', 'dark'];
     const next = order[(order.indexOf(state.theme) + 1) % order.length];
-    setTheme(next);
+    const docWithVT = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    if (docWithVT.startViewTransition) {
+      docWithVT.startViewTransition(() => setTheme(next));
+    } else {
+      setTheme(next);
+    }
   };
 
   const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -298,9 +303,54 @@ export const AppShell: React.FC<AppShellProps> = ({
           </div>
         </header>
 
-        <main className="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 py-5 sm:py-7">
+        <main
+          id="workspace-main"
+          tabIndex={-1}
+          className="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 py-5 sm:py-7 pb-24 lg:pb-8 focus:outline-none"
+        >
           {children}
         </main>
+
+        {/* AIO English Floating Bottom Dock for Mobile & Honor Pad */}
+        <nav
+          aria-label="Quick navigation"
+          className="lg:hidden fixed bottom-3 left-3 right-3 z-30 rounded-2xl border border-[var(--border-strong)] glass-chrome shadow-[var(--shadow-elevated)] px-1.5 py-1.5"
+        >
+          <div className="grid grid-cols-5 gap-1">
+            {[
+              { id: 'dashboard' as NavSection, label: 'Today', icon: LayoutDashboard },
+              { id: 'vocabulary' as NavSection, label: 'Lexicon', icon: BookMarked },
+              { id: 'reading' as NavSection, label: 'Reading', icon: BookOpen },
+              { id: 'writing' as NavSection, label: 'Writing', icon: PenTool }
+            ].map((item) => {
+              const Icon = item.icon;
+              const isActive = active === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onSelect(item.id)}
+                  className={`flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10.5px] font-medium transition-all active:scale-95 ${
+                    isActive
+                      ? 'bg-[var(--accent-soft)] text-[var(--accent-text)] font-semibold'
+                      : 'text-[var(--text-muted)] hover:text-[var(--text-ink)]'
+                  }`}
+                >
+                  <Icon className="w-4 h-4" strokeWidth={isActive ? 2.1 : 1.7} />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              className="flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[10.5px] font-medium text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-all active:scale-95"
+            >
+              <Menu className="w-4 h-4" strokeWidth={1.75} />
+              <span>More</span>
+            </button>
+          </div>
+        </nav>
       </div>
     </div>
   );

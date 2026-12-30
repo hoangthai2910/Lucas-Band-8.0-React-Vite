@@ -77,7 +77,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         aria-modal="true"
         aria-label="Command palette"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl rounded-2xl border border-[var(--border-strong)] glass-chrome shadow-[var(--shadow-elevated)] overflow-hidden animate-pop-in"
+        className="w-full max-w-xl rounded-2xl border border-[var(--border-strong)] glass-chrome shadow-[var(--shadow-elevated)] overflow-hidden aio-pop-panel"
       >
         <div className="flex items-center gap-2.5 px-4 h-12 border-b border-[var(--border-hairline)]">
           <Search className="w-4 h-4 text-[var(--text-muted)] shrink-0" strokeWidth={1.75} />
