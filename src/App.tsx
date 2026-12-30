@@ -1,19 +1,45 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useMemo } from 'react';
 import type { NavSection, VocabItem } from './types';
 import { StudyProvider, useStudyStore } from './store/useStudyStore';
 import { AppShell } from './components/layout/AppShell';
 import { CommandPalette } from './components/layout/CommandPalette';
 import { DashboardView } from './features/dashboard/DashboardView';
-import { VocabularyView } from './features/vocabulary/VocabularyView';
-import { ListeningView } from './features/listening/ListeningView';
-import { ReadingView } from './features/reading/ReadingView';
-import { WritingView } from './features/writing/WritingView';
-import { SpeakingView } from './features/speaking/SpeakingView';
-import { MockTestView } from './features/mocktest/MockTestView';
-import { ReferenceView } from './features/reference/ReferenceView';
 import coreVocabRaw from './data/vocab-core.json';
 
+const VocabularyView = lazy(() =>
+  import('./features/vocabulary/VocabularyView').then((m) => ({ default: m.VocabularyView }))
+);
+const ListeningView = lazy(() =>
+  import('./features/listening/ListeningView').then((m) => ({ default: m.ListeningView }))
+);
+const ReadingView = lazy(() =>
+  import('./features/reading/ReadingView').then((m) => ({ default: m.ReadingView }))
+);
+const WritingView = lazy(() =>
+  import('./features/writing/WritingView').then((m) => ({ default: m.WritingView }))
+);
+const SpeakingView = lazy(() =>
+  import('./features/speaking/SpeakingView').then((m) => ({ default: m.SpeakingView }))
+);
+const MockTestView = lazy(() =>
+  import('./features/mocktest/MockTestView').then((m) => ({ default: m.MockTestView }))
+);
+const ReferenceView = lazy(() =>
+  import('./features/reference/ReferenceView').then((m) => ({ default: m.ReferenceView }))
+);
+
 const CORE_VOCAB = coreVocabRaw as VocabItem[];
+
+const ViewSkeleton: React.FC = () => (
+  <div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Loading workspace view">
+    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div className="h-24 rounded-xl bg-[var(--bg-subtle)]" />
+      <div className="h-24 rounded-xl bg-[var(--bg-subtle)]" />
+      <div className="h-24 rounded-xl bg-[var(--bg-subtle)]" />
+    </div>
+    <div className="h-64 rounded-xl bg-[var(--bg-subtle)]" />
+  </div>
+);
 
 const Workspace: React.FC = () => {
   const { state } = useStudyStore();
@@ -48,33 +74,43 @@ const Workspace: React.FC = () => {
     return () => window.removeEventListener('keydown', onKey);
   }, []);
 
+  // Scroll smoothly to top on section switch
+  const handleSelectSection = (next: NavSection) => {
+    setSection(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <AppShell
       active={section}
-      onSelect={setSection}
+      onSelect={handleSelectSection}
       onOpenSearch={() => setSearchOpen(true)}
       dueCount={dueCount}
     >
-      {section === 'dashboard' && (
-        <DashboardView
-          vocab={allVocab}
-          dueCount={dueCount}
-          masteredCount={masteredCount}
-          onNavigate={setSection}
-        />
-      )}
-      {section === 'vocabulary' && <VocabularyView vocab={allVocab} />}
-      {section === 'listening' && <ListeningView />}
-      {section === 'reading' && <ReadingView />}
-      {section === 'writing' && <WritingView />}
-      {section === 'speaking' && <SpeakingView />}
-      {section === 'mocktest' && <MockTestView />}
-      {section === 'reference' && <ReferenceView />}
+      <div key={section} className="animate-view-in">
+        <Suspense fallback={<ViewSkeleton />}>
+          {section === 'dashboard' && (
+            <DashboardView
+              vocab={allVocab}
+              dueCount={dueCount}
+              masteredCount={masteredCount}
+              onNavigate={handleSelectSection}
+            />
+          )}
+          {section === 'vocabulary' && <VocabularyView vocab={allVocab} />}
+          {section === 'listening' && <ListeningView />}
+          {section === 'reading' && <ReadingView />}
+          {section === 'writing' && <WritingView />}
+          {section === 'speaking' && <SpeakingView />}
+          {section === 'mocktest' && <MockTestView />}
+          {section === 'reference' && <ReferenceView />}
+        </Suspense>
+      </div>
 
       <CommandPalette
         open={searchOpen}
         onClose={() => setSearchOpen(false)}
-        onNavigate={setSection}
+        onNavigate={handleSelectSection}
         vocab={allVocab}
       />
     </AppShell>

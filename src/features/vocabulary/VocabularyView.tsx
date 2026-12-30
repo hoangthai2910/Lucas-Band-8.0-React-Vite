@@ -1,4 +1,4 @@
-import React, { useMemo, useState, useEffect, useCallback } from 'react';
+import React, { useDeferredValue, useMemo, useState, useEffect, useCallback } from 'react';
 import {
   Volume2,
   Star,
@@ -77,13 +77,16 @@ export const VocabularyView: React.FC<VocabularyViewProps> = ({ vocab }) => {
     return Array.from(set).sort();
   }, [vocab]);
 
+  const deferredSearch = useDeferredValue(search);
+  const starredSet = useMemo(() => new Set(state.starredIds), [state.starredIds]);
+
   const filtered = useMemo(() => {
     const now = Date.now();
-    const q = search.trim().toLowerCase();
+    const q = deferredSearch.trim().toLowerCase();
     return vocab.filter((v) => {
       if (bandFilter !== 'all' && !String(v.band).startsWith(bandFilter)) return false;
       if (topicFilter !== 'all' && v.topic !== topicFilter) return false;
-      if (starredOnly && !state.starredIds.includes(v.id)) return false;
+      if (starredOnly && !starredSet.has(v.id)) return false;
       if (dueOnly) {
         const rec = state.srs[v.id];
         if (rec && rec.due > now) return false;
@@ -94,7 +97,7 @@ export const VocabularyView: React.FC<VocabularyViewProps> = ({ vocab }) => {
       }
       return true;
     });
-  }, [vocab, bandFilter, topicFilter, starredOnly, dueOnly, search, state.starredIds, state.srs]);
+  }, [vocab, bandFilter, topicFilter, starredOnly, dueOnly, deferredSearch, starredSet, state.srs]);
 
   const pageSize = 36;
   const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));

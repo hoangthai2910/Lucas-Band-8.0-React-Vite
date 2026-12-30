@@ -118,16 +118,22 @@ export const AppShell: React.FC<AppShellProps> = ({
                       onSelect(item.id);
                       setMobileOpen(false);
                     }}
-                    className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-md text-[13px] font-medium transition-colors ${
+                    className={`relative w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] font-medium transition-all duration-150 ${
                       isActive
-                        ? 'bg-[var(--accent-soft)] text-[var(--accent-text)] font-semibold'
-                        : 'text-[var(--text-muted)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)]'
+                        ? 'bg-[var(--accent-soft)] text-[var(--accent-text)] font-semibold shadow-[inset_0_0_0_1px_rgba(30,58,138,0.14)]'
+                        : 'text-[var(--text-muted)] hover:text-[var(--text-ink)] hover:bg-[var(--bg-subtle)] hover:translate-x-0.5'
                     }`}
                   >
-                    <Icon className="w-4 h-4 shrink-0" strokeWidth={1.65} />
+                    {isActive && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r-full bg-[var(--accent)]"
+                      />
+                    )}
+                    <Icon className="w-4 h-4 shrink-0" strokeWidth={isActive ? 2 : 1.65} />
                     <span className="truncate">{item.label}</span>
                     {item.id === 'vocabulary' && dueCount > 0 && (
-                      <span className="ml-auto font-mono text-[10.5px] px-1.5 py-0.5 rounded bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-muted)]">
+                      <span className="ml-auto font-mono text-[10.5px] px-1.5 py-0.5 rounded-full tabular-nums bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-muted)]">
                         {dueCount}
                       </span>
                     )}
@@ -142,16 +148,17 @@ export const AppShell: React.FC<AppShellProps> = ({
   };
 
   return (
-    <div className="min-h-screen flex bg-[var(--bg-canvas)] text-[var(--text-ink)]">
+    <div className="min-h-screen flex bg-transparent text-[var(--text-ink)]">
+      <div className="scroll-progress-bar" aria-hidden="true" />
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:flex-col lg:w-[232px] lg:fixed lg:inset-y-0 border-r border-[var(--border-hairline)] bg-[var(--bg-surface)] z-30">
-        <div className="h-12 px-4 flex items-center gap-2.5 border-b border-[var(--border-hairline)] shrink-0">
-          <div className="w-6 h-6 rounded bg-[var(--accent)] text-white flex items-center justify-center font-serif font-bold text-xs">
-            8
+      <aside className="hidden lg:flex lg:flex-col lg:w-[240px] lg:fixed lg:inset-y-0 border-r border-[var(--border-hairline)] glass-chrome z-30">
+        <div className="h-14 px-4 flex items-center gap-3 border-b border-[var(--border-hairline)] shrink-0">
+          <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[var(--accent-2)] via-[var(--accent)] to-[#112254] text-white flex items-center justify-center font-serif font-bold text-xs shadow-[0_4px_12px_-3px_rgba(30,58,138,0.5),inset_0_1px_0_rgba(255,255,255,0.28)]">
+            8.0
           </div>
           <div className="min-w-0">
             <div className="text-[13.5px] font-semibold tracking-tight leading-none">Lucas Band 8.0</div>
-            <div className="text-[10.5px] font-mono text-[var(--text-muted)] mt-0.5">
+            <div className="text-[10.5px] font-mono text-[var(--text-muted)] mt-1">
               IELTS Academic
             </div>
           </div>
@@ -161,16 +168,16 @@ export const AppShell: React.FC<AppShellProps> = ({
           {renderNavList()}
         </nav>
 
-        <div className="p-3 border-t border-[var(--border-hairline)] space-y-2 text-xs">
-          <div className="flex items-center justify-between px-1 text-[11px] font-mono text-[var(--text-muted)]">
-            <span>Streak: {state.streakDays}d</span>
-            <span>{state.xp} XP</span>
+        <div className="p-3 border-t border-[var(--border-hairline)] space-y-2.5 text-xs">
+          <div className="flex items-center justify-between px-2.5 py-2 rounded-lg bg-[var(--bg-subtle)]/80 border border-[var(--border-hairline)] text-[11px] font-mono tabular-nums">
+            <span className="text-[var(--text-ink)] font-semibold">🔥 {state.streakDays}d streak</span>
+            <span className="text-[var(--accent-text)] font-semibold">{state.xp} XP</span>
           </div>
           <div className="grid grid-cols-2 gap-1.5">
             <button
               type="button"
               onClick={() => exportStateToJson(state)}
-              className="flex items-center justify-center gap-1 py-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)] text-[11.5px] font-medium text-[var(--text-muted)] hover:text-[var(--text-ink)]"
+              className="flex items-center justify-center gap-1 py-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] hover:border-[var(--border-strong)] text-[11.5px] font-medium text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-colors"
             >
               <Download className="w-3.5 h-3.5" strokeWidth={1.6} />
               Backup
@@ -178,7 +185,7 @@ export const AppShell: React.FC<AppShellProps> = ({
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="flex items-center justify-center gap-1 py-1.5 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)] text-[11.5px] font-medium text-[var(--text-muted)] hover:text-[var(--text-ink)]"
+              className="flex items-center justify-center gap-1 py-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] hover:border-[var(--border-strong)] text-[11.5px] font-medium text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-colors"
             >
               <Upload className="w-3.5 h-3.5" strokeWidth={1.6} />
               Restore
@@ -194,20 +201,20 @@ export const AppShell: React.FC<AppShellProps> = ({
       {/* Mobile Drawer */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-50 bg-black/40 lg:hidden flex"
+          className="fixed inset-0 z-50 bg-black/45 backdrop-blur-sm lg:hidden flex"
           onClick={() => setMobileOpen(false)}
         >
           <div
-            className="w-64 max-w-[82vw] h-full bg-[var(--bg-surface)] border-r border-[var(--border-hairline)] flex flex-col"
+            className="w-64 max-w-[82vw] h-full glass-chrome border-r border-[var(--border-hairline)] flex flex-col animate-pop-in"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="h-12 px-4 flex items-center justify-between border-b border-[var(--border-hairline)]">
-              <span className="font-semibold text-sm">Lucas Band 8.0</span>
+            <div className="h-14 px-4 flex items-center justify-between border-b border-[var(--border-hairline)]">
+              <span className="font-semibold text-sm tracking-tight">Lucas Band 8.0</span>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
                 aria-label="Close navigation"
-                className="p-1 text-[var(--text-muted)]"
+                className="p-1.5 rounded-lg hover:bg-[var(--bg-subtle)] text-[var(--text-muted)]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -218,19 +225,19 @@ export const AppShell: React.FC<AppShellProps> = ({
       )}
 
       {/* Main Column */}
-      <div className="flex-1 min-w-0 lg:pl-[232px] flex flex-col min-h-screen">
-        {/* Crisp 48px Top Bar */}
-        <header className="sticky top-0 z-20 h-12 px-4 sm:px-6 border-b border-[var(--border-hairline)] bg-[var(--bg-surface)] flex items-center justify-between gap-3">
+      <div className="flex-1 min-w-0 lg:pl-[240px] flex flex-col min-h-screen">
+        {/* Crisp 56px Glass Top Bar */}
+        <header className="sticky top-0 z-20 h-14 px-4 sm:px-6 border-b border-[var(--border-hairline)] glass-chrome flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open menu"
-              className="lg:hidden p-1.5 rounded-md border border-[var(--border-hairline)] text-[var(--text-ink)]"
+              className="lg:hidden p-1.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-ink)]"
             >
               <Menu className="w-4 h-4" strokeWidth={1.75} />
             </button>
-            <h1 className="text-[14px] font-semibold tracking-tight truncate">
+            <h1 className="text-[14.5px] font-semibold tracking-tight truncate">
               {SECTION_TITLES[active]}
             </h1>
           </div>
@@ -239,11 +246,11 @@ export const AppShell: React.FC<AppShellProps> = ({
             <button
               type="button"
               onClick={onOpenSearch}
-              className="inline-flex items-center gap-2 px-2.5 py-1 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-xs text-[var(--text-muted)] transition-colors"
+              className="inline-flex items-center gap-2 h-8 px-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] text-xs text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-all shadow-[0_1px_2px_rgba(15,23,42,0.03)]"
             >
               <Search className="w-3.5 h-3.5" strokeWidth={1.75} />
               <span className="hidden sm:inline">Search lexicon...</span>
-              <kbd className="hidden md:inline font-mono text-[10px] px-1 py-0.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-hairline)]">
+              <kbd className="hidden md:inline font-mono text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] border border-[var(--border-hairline)] kbd-keycap">
                 Ctrl K
               </kbd>
             </button>
@@ -252,7 +259,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               aria-label="Audio accent"
               value={state.accent}
               onChange={(e) => setAccent(e.target.value as 'en-GB' | 'en-AU' | 'en-US')}
-              className="h-7 px-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[11.5px] font-mono text-[var(--text-ink)]"
+              className="h-8 px-2 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[11.5px] font-mono text-[var(--text-ink)] hover:border-[var(--border-strong)] transition-colors"
             >
               <option value="en-GB">UK</option>
               <option value="en-AU">AU</option>
@@ -267,10 +274,10 @@ export const AppShell: React.FC<AppShellProps> = ({
                   ? 'English Immersion active (Vietnamese glosses hidden)'
                   : 'Bilingual study notes visible (click to hide Vietnamese)'
               }
-              className={`inline-flex items-center gap-1.5 h-7 px-2 rounded-md border text-[11.5px] font-medium transition-colors ${
+              className={`inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border text-[11.5px] font-medium transition-all ${
                 state.immersionMode
                   ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-text)]'
-                  : 'border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[var(--text-muted)] hover:text-[var(--text-ink)]'
+                  : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:text-[var(--text-ink)] hover:border-[var(--border-strong)]'
               }`}
             >
               <Languages className="w-3.5 h-3.5" strokeWidth={1.75} />
@@ -281,7 +288,7 @@ export const AppShell: React.FC<AppShellProps> = ({
               type="button"
               onClick={cycleTheme}
               title={`Theme: ${state.theme} (click to switch Paper / Sepia / Dark)`}
-              className="inline-flex items-center gap-1.5 h-7 px-2 rounded-md border border-[var(--border-hairline)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] text-[11.5px] font-medium text-[var(--text-muted)] hover:text-[var(--text-ink)]"
+              className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[var(--border-strong)] text-[11.5px] font-medium text-[var(--text-muted)] hover:text-[var(--text-ink)] transition-all"
             >
               {state.theme === 'paper' && <Sun className="w-3.5 h-3.5" strokeWidth={1.75} />}
               {state.theme === 'sepia' && <BookOpenCheck className="w-3.5 h-3.5" strokeWidth={1.75} />}
@@ -291,7 +298,7 @@ export const AppShell: React.FC<AppShellProps> = ({
           </div>
         </header>
 
-        <main className="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 py-5 sm:py-6">
+        <main className="flex-1 w-full max-w-[1360px] mx-auto px-4 sm:px-6 py-5 sm:py-7">
           {children}
         </main>
       </div>

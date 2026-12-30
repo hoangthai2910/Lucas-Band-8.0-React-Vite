@@ -127,8 +127,11 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             {state.reviewedToday}
             <span className="text-sm font-normal text-[var(--text-muted)]"> / {state.dailyGoal}</span>
           </div>
-          <div className="mt-2.5 h-1.5 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
-            <div className="h-full bg-[var(--accent)] transition-all" style={{ width: `${goalPct}%` }} />
+          <div className="mt-2.5 h-2 rounded-full bg-[var(--bg-subtle)] overflow-hidden">
+            <div
+              className="h-full rounded-full bg-gradient-to-r from-[var(--accent)] to-[var(--accent-2)] transition-all duration-500 ease-out"
+              style={{ width: `${goalPct}%` }}
+            />
           </div>
         </Surface>
 
@@ -152,7 +155,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               />
             </label>
             {daysUntilExam !== null && daysUntilExam >= 0 && (
-              <span className="font-mono text-[11px] text-[var(--accent-text)]">{daysUntilExam}d left</span>
+              <span className="font-mono text-[11px] font-semibold text-[var(--accent-text)]">{daysUntilExam}d left</span>
             )}
           </div>
         </Surface>
@@ -196,14 +199,17 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
               key={card.id}
               type="button"
               onClick={() => onNavigate(card.id)}
-              className="group text-left rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 hover:border-[var(--accent)] transition-colors"
+              className="group text-left rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-4 surface-elevated hover:-translate-y-0.5 hover:border-[var(--accent)] active:scale-[0.99]"
             >
-              <div className="flex items-center justify-between">
-                <Icon className="w-4 h-4 text-[var(--accent-text)]" strokeWidth={1.7} />
-                <span className="font-mono text-[11px] text-[var(--text-muted)]">{card.meta}</span>
+              <div className="flex items-center justify-between gap-2">
+                <span className="w-9 h-9 rounded-lg bg-[var(--accent-soft)] text-[var(--accent-text)] inline-flex items-center justify-center transition-transform duration-200 group-hover:scale-105">
+                  <Icon className="w-4 h-4" strokeWidth={1.8} />
+                </span>
+                <span className="font-mono text-[11px] tabular-nums text-[var(--text-muted)]">{card.meta}</span>
               </div>
-              <div className="mt-3 text-[14px] font-semibold group-hover:text-[var(--accent-text)] transition-colors">
-                {card.title}
+              <div className="mt-3.5 flex items-center justify-between text-[14px] font-semibold group-hover:text-[var(--accent-text)] transition-colors">
+                <span>{card.title}</span>
+                <ArrowRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200" strokeWidth={1.8} />
               </div>
               <p className="mt-1 text-xs text-[var(--text-muted)] leading-relaxed">{card.desc}</p>
             </button>

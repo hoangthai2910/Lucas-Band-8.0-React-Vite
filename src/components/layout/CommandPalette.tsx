@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import { Search, ArrowRight, Volume2, X } from 'lucide-react';
 import type { NavSection, VocabItem } from '../../types';
 import { speakText } from '../../lib/speech';
@@ -30,6 +30,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 }) => {
   const { state } = useStudyStore();
   const [query, setQuery] = useState('');
+  const deferredQuery = useDeferredValue(query);
   const inputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -40,15 +41,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   }, [open]);
 
   const matchingNav = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     if (!q) return NAV_COMMANDS;
     return NAV_COMMANDS.filter(
       (n) => n.label.toLowerCase().includes(q) || n.hint.toLowerCase().includes(q)
     );
-  }, [query]);
+  }, [deferredQuery]);
 
   const matchingVocab = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = deferredQuery.trim().toLowerCase();
     if (q.length < 2) return [];
     const results: VocabItem[] = [];
     for (let i = 0; i < vocab.length && results.length < 12; i++) {
@@ -62,13 +63,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       }
     }
     return results;
-  }, [query, vocab]);
+  }, [deferredQuery, vocab]);
 
   if (!open) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/40 flex items-start justify-center pt-[12vh] px-4"
+      className="fixed inset-0 z-50 bg-black/45 backdrop-blur-sm flex items-start justify-center pt-[11vh] px-4"
       onClick={onClose}
     >
       <div
@@ -76,9 +77,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         aria-modal="true"
         aria-label="Command palette"
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-xl rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] overflow-hidden"
+        className="w-full max-w-xl rounded-2xl border border-[var(--border-strong)] glass-chrome shadow-[var(--shadow-elevated)] overflow-hidden animate-pop-in"
       >
-        <div className="flex items-center gap-2.5 px-3.5 h-11 border-b border-[var(--border-hairline)]">
+        <div className="flex items-center gap-2.5 px-4 h-12 border-b border-[var(--border-hairline)]">
           <Search className="w-4 h-4 text-[var(--text-muted)] shrink-0" strokeWidth={1.75} />
           <input
             ref={inputRef}
